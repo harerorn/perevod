@@ -1,0 +1,147 @@
+import sounddevice as sd
+import numpy as np
+import scipy.io.wavfile as wav
+import speech_recognition as sr
+from googletrans import Translator
+import random
+import time
+duration = 5  # секунды записи
+sample_rate = 44100
+
+print("-------------------------------------------------------")
+print("Добро пожаловать в игру для проверки английского языка")
+print("-------------------------------------------------------")
+
+list = {
+    "easy": ["кот", "собака", "яблоко", "молоко", "солнце"],
+    "medium": ["банан", "школа", "друг", "окно", "жёлтый"],
+    "hard": ["технология", "университет", "информация", "произношение", "воображение"]
+}
+while True:
+    level = str(input("для начала выбери уровень сложности для проекта(easy, medium, hard)"))
+
+    if level == "easy":
+        word1 = random.choice('easy')
+        if word1 == "кот":
+            per = "cat"
+        elif word1 == "собака":
+            per = "dog"
+        elif word1 == "яблоко":
+            per = "apple"
+        elif word1 == "молоко":
+            per = "milk"
+        elif word1 == "солнце":
+            per = "sun"
+
+
+        print("скажи как на английском будет " + word1)
+        time.sleep(2)
+
+    print("Говори...")
+    recording = sd.rec(
+    int(duration * sample_rate), # длительность записи в сэмплах
+    samplerate=sample_rate,      # частота дискретизации
+    channels=1,                  # 1 — это моно
+    dtype="int16")               # формат аудиоданных
+    sd.wait()  # dict
+
+    wav.write("output.wav", sample_rate, recording)
+    print("Запись завершена, теперь распознаём...")
+
+    recognizer = sr.Recognizer()
+    with sr.AudioFile("output.wav") as source:
+        audio = recognizer.record(source)
+
+        text = recognizer.recognize_google(audio, language="ru-RU")
+        print("Ты сказал:", text)
+        if text == per:
+            print("молодец")
+        else:
+            print("голос не распознан")
+
+    #----------------------------------------------------
+
+    if level == "medium":
+        word2 = random.choice('medium')
+        if word2 == "банан":
+            per2 = "banana"
+        elif word2 == "школа":
+            per2 = "school"
+        elif word2 == "друг":
+            per2 = "friend"
+        elif word2 == "окно":
+            per2 = "window"
+        elif word2 == "жёлтый":
+            per2 = "yellow"
+
+
+    print("скажи как на английском будет " + word2)
+    time.sleep(2)
+
+    print("Говори...")
+    recording = sd.rec(
+    int(duration * sample_rate), # длительность записи в сэмплах
+    samplerate=sample_rate,      # частота дискретизации
+    channels=1,                  # 1 — это моно
+    dtype="int16")               # формат аудиоданных
+    sd.wait()  # dict
+
+    wav.write("output.wav", sample_rate, recording)
+    print("Запись завершена, теперь распознаём...")
+
+    recognizer = sr.Recognizer()
+    with sr.AudioFile("output.wav") as source:
+        audio = recognizer.record(source)        
+        text = recognizer.recognize_google(audio, language="ru-RU")
+        print("Ты сказал:", text)
+        if text == per2:        
+            print("молодец")   
+        else:
+            print("голос не распознан")
+
+    #----------------------------------------------------
+    #    "hard": ["технология", "университет", "информация", "произношение", "воображение"]
+    if level == "hard":
+        word3 = random.choice('hard')
+        if word3 == "технология":
+            per3 = "technology"
+        elif word3 == "университет":
+            per3 = "university"
+        elif word3 == "информация":
+            per3 = "information"
+        elif word3 == "произношение":
+            per3 = "pronunciation"
+        elif word3 == "воображение":
+            per3 = "imagination"
+
+
+    print("скажи как на английском будет " + word3)
+    time.sleep(2)
+
+    print("Говори...")
+    recording = sd.rec(
+    int(duration * sample_rate), # длительность записи в сэмплах
+    samplerate=sample_rate,      # частота дискретизации
+    channels=1,                  # 1 — это моно
+    dtype="int16")               # формат аудиоданных
+    sd.wait()  # dict
+
+    wav.write("output.wav", sample_rate, recording)
+    print("Запись завершена, теперь распознаём...")
+
+    recognizer = sr.Recognizer()
+    with sr.AudioFile("output.wav") as source:
+        audio = recognizer.record(source)
+    try:            
+        text = recognizer.recognize_google(audio, language="ru-RU")
+        print("Ты сказал:", text)
+        if text == per3:        
+            print("молодец")   
+        else:
+            print("голос не распознан")
+
+            
+    except Exception:            
+        print("⚠️ <Проблемы с сервисом перевода. Слово пропущено.")            
+    continue        
+    print("🔤 Перевод:", translation)
